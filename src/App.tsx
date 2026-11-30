@@ -4,6 +4,7 @@ import { CourseModal } from './components/CourseModal';
 import { DisplaySettingsModal } from './components/DisplaySettingsModal';
 import { FreePracticeModal } from './components/FreePracticeModal';
 import { GameHud } from './components/GameHud';
+import { GoogleDriveModal } from './components/GoogleDriveModal';
 import { StatusModal } from './components/StatusModal';
 import { TitleOverlay } from './components/TitleOverlay';
 import { generateQuestionForStage } from './game/algebraEngine';
@@ -86,6 +87,7 @@ export default function App() {
   const [freePracticeWasPlaying, setFreePracticeWasPlaying] = useState(false);
   const [displaySettingsOpen, setDisplaySettingsOpen] = useState(false);
   const [displaySettingsWasPlaying, setDisplaySettingsWasPlaying] = useState(false);
+  const [driveOpen, setDriveOpen] = useState(false);
   const [displayPrefs, setDisplayPrefs] = useState<DisplayPrefs>(() => loadDisplayPrefs());
   const [freePracticeConfig, setFreePracticeConfig] = useState<FreePracticeConfig>({
     skill: 'simplification',
@@ -330,9 +332,39 @@ export default function App() {
 
   useEffect(() => {
     engineRef.current?.setRenderPaused(
-      courseOpen || achievementsOpen || freePracticeOpen || displaySettingsOpen
+      courseOpen || achievementsOpen || freePracticeOpen || displaySettingsOpen || driveOpen
     );
-  }, [courseOpen, achievementsOpen, freePracticeOpen, displaySettingsOpen]);
+  }, [courseOpen, achievementsOpen, freePracticeOpen, displaySettingsOpen, driveOpen]);
+
+  const handleOpenDrive = useCallback(() => {
+    setCourseOpen(false);
+    setAchievementsOpen(false);
+    setFreePracticeOpen(false);
+    setDisplaySettingsOpen(false);
+    setDriveOpen(true);
+  }, []);
+
+  const handleCloseDrive = useCallback(() => {
+    setDriveOpen(false);
+  }, []);
+
+  const handleDriveProgressRestored = useCallback(() => {
+    const nextPrefs = loadDisplayPrefs();
+    setDisplayPrefs(nextPrefs);
+    applyDisplayPrefsToDocument(nextPrefs);
+    engineRef.current?.setDisplayPrefs(nextPrefs);
+    setUnlockedBadgeIds(loadUnlockedBadges());
+    setUnlockedBossRewards(loadUnlockedBossRewards());
+    setBadgeStats(loadBadgeProgressStats());
+    const storedBest = Number(window.localStorage.getItem('recif_litteral_best_score_v1') ?? 0);
+    const storedTa = Number(window.localStorage.getItem('recif_litteral_time_attack_best_v1') ?? 0);
+    if (Number.isFinite(storedBest) && storedBest >= 0) {
+      setHud((prev) => ({ ...prev, bestScore: storedBest }));
+    }
+    if (Number.isFinite(storedTa) && storedTa >= 0) {
+      setTimeAttackBestCorrect(storedTa);
+    }
+  }, []);
 
   const handleOpenAchievements = useCallback(() => {
     setUnlockedBadgeIds(loadUnlockedBadges());
@@ -394,6 +426,14 @@ export default function App() {
       if (e.repeat) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (driveOpen) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          handleCloseDrive();
+        }
+        return;
+      }
 
       if (displaySettingsOpen) {
         if (e.key === 'Escape') {
@@ -480,11 +520,13 @@ export default function App() {
     achievementsOpen,
     courseOpen,
     displaySettingsOpen,
+    driveOpen,
     freePracticeOpen,
     gameState,
     handleCloseAchievements,
     handleCloseCourse,
     handleCloseDisplaySettings,
+    handleCloseDrive,
     handleCloseFreePractice,
     handleOpenCourse,
     handleOpenDisplaySettings,
@@ -513,7 +555,8 @@ export default function App() {
         !courseOpen &&
         !achievementsOpen &&
         !freePracticeOpen &&
-        !displaySettingsOpen && (
+        !displaySettingsOpen &&
+        !driveOpen && (
           <TitleOverlay
             mode={mode}
             bestScore={hud.bestScore}
@@ -530,6 +573,7 @@ export default function App() {
             onOpenCourse={handleOpenCourse}
             onOpenAchievements={handleOpenAchievements}
             onOpenDisplaySettings={handleOpenDisplaySettings}
+            onOpenDrive={handleOpenDrive}
           />
         )}
 
@@ -558,6 +602,7 @@ export default function App() {
         !achievementsOpen &&
         !freePracticeOpen &&
         !displaySettingsOpen &&
+        !driveOpen &&
         (gameState === 'paused' || gameState === 'gameover') && (
           <StatusModal
             gameState={gameState}
@@ -570,10 +615,20 @@ export default function App() {
             onReturnTitle={handleReturnTitle}
             onOpenCourse={handleOpenCourse}
             onOpenDisplaySettings={handleOpenDisplaySettings}
+            onOpenDrive={handleOpenDrive}
             onChangeFreePractice={handleOpenFreePractice}
             onFinishFreePractice={handleFinishFreePractice}
           />
         )}
+
+      {/* Google Drive Cloud Backup & Pedagogical Export Modal */}
+      {driveOpen && (
+        <GoogleDriveModal
+          lastRun={runSnapshot}
+          onProgressRestored={handleDriveProgressRestored}
+          onClose={handleCloseDrive}
+        />
+      )}
 
       {/* Display Settings Modal (font size & colors for calculations, results & cursive x) */}
       {displaySettingsOpen && (

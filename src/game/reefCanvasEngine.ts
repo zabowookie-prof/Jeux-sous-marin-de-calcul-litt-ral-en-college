@@ -1284,10 +1284,10 @@ export class ReefCanvasEngine {
     }
 
     this.floatingCallouts.push({
-      x: this.sub.x + (this.sub.facingRight ? -8 : 8),
-      y: this.sub.y - 58,
+      x: this.sub.x + (this.sub.facingRight ? 84 : -84),
+      y: this.sub.y - 54,
       vy: -44,
-      title: isFree ? `SÉRIE ×${combo} !` : `${cfg.label}  +${pointsAwarded} pts`,
+      title: isFree ? `SÉRIE ×${combo} !` : `+${pointsAwarded} pts`,
       subtitle: `${combo} de suite !`,
       color: cfg.ringColor,
       accent: cfg.bubbleColor,

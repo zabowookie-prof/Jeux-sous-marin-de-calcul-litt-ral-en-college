@@ -1,6 +1,7 @@
 import {
   BookOpen,
   CheckCircle2,
+  Cloud,
   Crown,
   Home,
   Infinity as InfinityIcon,
@@ -42,6 +43,7 @@ interface StatusModalProps {
   onReturnTitle: () => void;
   onOpenCourse: () => void;
   onOpenDisplaySettings: () => void;
+  onOpenDrive: () => void;
   onChangeFreePractice: () => void;
   onFinishFreePractice: () => void;
 }
@@ -62,6 +64,7 @@ export function StatusModal({
   onReturnTitle,
   onOpenCourse,
   onOpenDisplaySettings,
+  onOpenDrive,
   onChangeFreePractice,
   onFinishFreePractice,
 }: StatusModalProps) {
@@ -598,6 +601,14 @@ export function StatusModal({
                   : isVictory
                     ? 'Rejouer'
                     : 'Réessayer'}
+              </button>
+              <button
+                type="button"
+                onClick={onOpenDrive}
+                className="px-4 py-3 rounded-xl bg-[#073754] hover:bg-[#0B4D75] border border-[#38BDF8]/55 text-[#E0F2FE] font-semibold text-sm inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              >
+                <Cloud className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+                Google Drive
               </button>
               <button
                 type="button"

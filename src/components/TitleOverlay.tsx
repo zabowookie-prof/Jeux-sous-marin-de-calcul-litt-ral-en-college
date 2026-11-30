@@ -1,4 +1,4 @@
-import { Infinity as InfinityIcon, Radio, Timer, Type } from 'lucide-react';
+import { Cloud, Infinity as InfinityIcon, Radio, Timer, Type } from 'lucide-react';
 import type { BossId, DifficultyMode } from '../game/types';
 
 interface TitleOverlayProps {
@@ -17,6 +17,7 @@ interface TitleOverlayProps {
   onOpenCourse: () => void;
   onOpenAchievements: () => void;
   onOpenDisplaySettings: () => void;
+  onOpenDrive: () => void;
 }
 
 const MODE_OPTIONS: Array<{
@@ -57,6 +58,7 @@ export function TitleOverlay({
   onOpenCourse,
   onOpenAchievements,
   onOpenDisplaySettings,
+  onOpenDrive,
 }: TitleOverlayProps) {
   const activeOption = MODE_OPTIONS.find((m) => m.id === mode) ?? MODE_OPTIONS[0];
 
@@ -266,6 +268,19 @@ export function TitleOverlay({
             >
               <Type className="w-4 h-4 text-[#FDE68A]" aria-hidden="true" />
               Affichage
+            </button>
+
+            <button
+              type="button"
+              data-testid="title-drive-btn"
+              onClick={(e) => {
+                e.currentTarget.blur();
+                onOpenDrive();
+              }}
+              className="px-4 py-2.5 rounded-xl bg-[#04243A]/92 hover:bg-[#0A3A58] text-[#E0F2FE] border border-[#38BDF8]/55 font-semibold text-sm inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38BDF8]"
+            >
+              <Cloud className="w-4 h-4 text-[#38BDF8]" aria-hidden="true" />
+              Google Drive
             </button>
           </div>
         </div>
