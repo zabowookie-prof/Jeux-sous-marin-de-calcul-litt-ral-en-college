@@ -1,0 +1,6 @@
+{
+  "name": "Récif Littéral",
+  "description": "Jeu d'arcade sous-marin tropical pour maîtriser le calcul littéral en 5ème et 4ème : simplification, réduction et développement avec entiers positifs puis nombres relatifs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

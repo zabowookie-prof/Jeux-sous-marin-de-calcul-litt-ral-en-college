@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1493A8"/>
+      <stop offset="55%" stop-color="#0A5E7A"/>
+      <stop offset="100%" stop-color="#041E32"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sea)"/>
+  <g opacity="0.12" fill="#BAE6FD">
+    <polygon points="180,0 280,0 410,630 230,630"/>
+    <polygon points="540,0 660,0 820,630 620,630"/>
+    <polygon points="880,0 980,0 1120,630 960,630"/>
+  </g>
+  <circle cx="190" cy="245" r="76" fill="#04243A" stroke="#F59E0B" stroke-width="8"/>
+  <circle cx="190" cy="245" r="60" fill="#0A4D6E" stroke="#38BDF8" stroke-width="3"/>
+  <text x="178" y="272" text-anchor="middle" fill="#FDE047" font-family="Georgia, serif" font-style="italic" font-weight="700" font-size="84">x</text>
+  <text x="224" y="226" text-anchor="middle" fill="#FFFBEB" font-family="monospace" font-weight="700" font-size="38">2</text>
+  <text x="305" y="245" fill="#FFFBEB" stroke="#041C2E" stroke-width="10" paint-order="stroke fill" font-family="system-ui, sans-serif" font-weight="800" font-size="88">Récif Littéral</text>
+  <text x="308" y="310" fill="#BAE6FD" font-family="system-ui, sans-serif" font-weight="600" font-size="34">Calcul littéral 5ème &amp; 4ème · Arcade sous-marine</text>
+  <g transform="translate(880, 390)">
+    <polygon points="80,-14 230,-68 230,68 80,14" fill="rgba(254,240,138,0.18)"/>
+    <rect x="-24" y="-66" width="48" height="36" rx="12" fill="#F59E0B" stroke="#041C2E" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="84" ry="48" fill="#F59E0B" stroke="#041C2E" stroke-width="7"/>
+    <rect x="-52" y="14" width="96" height="14" rx="7" fill="#EA580C"/>
+    <circle cx="28" cy="-6" r="24" fill="#E0F2FE" stroke="#0F4C6E" stroke-width="6"/>
+    <circle cx="82" cy="0" r="12" fill="#38BDF8" stroke="#041C2E" stroke-width="5"/>
+  </g>
+</svg>

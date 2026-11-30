@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-math: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-body);
+    background-color: #04243a;
+    color: #fffbeb;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-math {
+  font-family: var(--font-math);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-cursive-x {
+  font-family: 'Dancing Script', 'Brush Script MT', 'Segoe Script', cursive;
+  font-weight: 700;
+  color: var(--color-var-x, #fde047);
+  font-size: 1.85em;
+  line-height: 0.78;
+  display: inline-block;
+  padding-inline: 0.06em;
+  vertical-align: -0.05em;
+}
+
+.math-calc-text {
+  font-size: var(--size-calc, 24px);
+  color: var(--color-calc, #fffbeb);
+}
+
+.math-result-text {
+  font-size: var(--size-result, 18px);
+  color: var(--color-result, #fffbeb);
+}
+
+.math-mul {
+  color: #7dd3fc;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.hud-text-stroke {
+  paint-order: stroke fill;
+  -webkit-text-stroke: 3px rgba(4, 24, 42, 0.92);
+  text-shadow: 0 2px 6px rgba(2, 16, 28, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
